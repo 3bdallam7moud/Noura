@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday Noura 💗</title>
+<meta name="description" content="Birthday surprise for Noura">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#05000a;overflow:hidden;font-family:'Cairo',Arial,sans-serif;color:#fff}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+#start{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#05000a;text-align:center;cursor:pointer;transition:opacity .8s}
+#start.hide{opacity:0;pointer-events:none}
+#start h1{font-size:clamp(26px,8vw,44px);margin-bottom:18px;text-shadow:0 0 24px #ff4fa3}
+#start button{font:inherit;font-size:20px;padding:12px 34px;border:0;border-radius:40px;color:#fff;background:linear-gradient(135deg,#ff4fa3,#ff8cc6);box-shadow:0 0 30px rgba(255,79,163,.6);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+#stage{position:fixed;inset:0;perspective:1000px;display:grid;place-items:center;pointer-events:none}
+#msg{position:absolute;top:10%;max-width:88vw;padding:14px 24px;border-radius:20px;text-align:center;line-height:1.7;background:rgba(255,240,248,.96);color:#a0206a;font-size:clamp(16px,4.6vw,22px);box-shadow:0 10px 40px rgba(255,79,163,.4);opacity:0;transform:translateY(-24px);transition:.9s}
+#msg.on{opacity:1;transform:none}
+.card{position:absolute;top:50%;margin-top:calc(min(62vw,260px)*-.65 + 20px);width:min(62vw,260px);aspect-ratio:3/4;border-radius:18px;border:6px solid #fff;display:grid;place-items:center;background:linear-gradient(160deg,#ffe0ef,#ff8cc6);box-shadow:0 20px 70px rgba(255,79,163,.5);opacity:0;transform:rotateY(-100deg) scale(.6);transition:transform 1.3s cubic-bezier(.2,.8,.2,1),opacity 1s}
+.card.on{opacity:1;transform:rotateY(0) scale(1)}
+.card.off{opacity:0;transform:rotateY(100deg) scale(.6) translateY(-40px)}
+.card svg{width:84%;animation:float 3s ease-in-out infinite}
+.card .big{font-size:clamp(90px,26vw,130px);animation:float 3s ease-in-out infinite}
+.card .photo-placeholder{width:100%;height:100%;border-radius:10px;background:#fff;overflow:hidden;min-width:0;min-height:0}
+.card .photo-placeholder img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes float{50%{transform:translateY(-12px) rotate(2deg)}}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .5s infinite alternate}
+@keyframes flick{to{transform:scale(.85,1.2) rotate(5deg)}}
+.tw{animation:tw 1.4s infinite alternate}.tw:nth-of-type(2n){animation-delay:.6s}
+@keyframes tw{from{opacity:.2}to{opacity:1}}
+#hw{position:fixed;inset:0;perspective:1100px;pointer-events:none}
+#heart{position:absolute;left:50%;top:44%;transform-style:preserve-3d;animation:sway 7s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotateY(-28deg)}to{transform:rotateY(28deg)}}
+.mini{position:absolute;display:grid;place-items:center;border-radius:8px;border:2px solid #fff;box-shadow:0 0 14px rgba(255,120,190,.7);transform:var(--t) scale(0);transition:transform .9s cubic-bezier(.3,1.4,.5,1)}
+.mini.in{transform:var(--t) scale(1)}
+#final{position:fixed;left:0;right:0;bottom:6%;text-align:center;opacity:0;transition:opacity 2s;pointer-events:none}
+#final.on{opacity:1}
+#final .en{font-family:'Dancing Script',cursive;font-size:clamp(34px,10vw,60px);color:#ffd1e8;text-shadow:0 0 22px #ff4fa3,0 0 50px #ff4fa3}
+#final .ar{font-size:clamp(16px,4.5vw,22px);margin-top:4px;color:#fff}
+#again{pointer-events:auto;margin-top:12px;font:inherit;font-size:15px;color:#ffd1e8;background:none;border:1px solid #ff8cc6;border-radius:30px;padding:6px 18px;cursor:pointer}
+.fh{position:fixed;bottom:-30px;z-index:5;pointer-events:none;animation:rise linear forwards}
+@keyframes rise{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<canvas id="fg"></canvas>
+<div id="stage"><div id="msg"></div></div>
+<div id="hw"><div id="heart"></div></div>
+<div id="final"><div class="en" id="fen"></div><div class="ar" id="far"></div><button id="again">🔁</button></div>
+<div id="start"><div><h1>gift for u </h1><button>click to start</button></div></div>
+
+<script>
+/* ====== عدّلي هنا ====== */
+const CONFIG = {
+  name: "NOURA",
+
+  // حط مسار كل صورة مكان النص الفاضي بين علامتي التنصيص
+  // مثال: image: "images/photo1.jpg"
+  cards: [
+    { image: "file:///C:/Users/abdua/Desktop/images/WhatsApp%20Image%202026-12-18%20at%2010.25.51%20PM.jpeg", msg: "Happy birthday sweet girl" },
+    { image: "file:///C:/Users/abdua/Desktop/images/WhatsApp%20Image%202026-12-18%20at%2010.31.02%20PM%20(1).jpeg", msg: "may god bless u with mercy" },
+    { image: "C:\Users\abdua\Desktop\images\photo1.jpeg", msg: "this is an apology from me" },
+    { image: "file:///C:/Users/abdua/Desktop/images/WhatsApp%20Image%202026-12-18%20at%2010.31.02%20PM%20(3).jpeg", msg: " i wish to u a beautiful life" },
+    { image: "file:///C:/Users/abdua/Desktop/images/WhatsApp%20Image%202026-12-18%20at%2010.31.02%20PM.jpeg", msg: "and full of happiness" }
+  ],
+  finalEn: "Happy Birthday Noura",
+
+};
+/* ======================= */
+
+const ART = {
+  cake: `<svg viewBox="0 0 200 200"><ellipse cx="100" cy="178" rx="82" ry="10" fill="#c2185b" opacity=".25"/><rect x="38" y="112" width="124" height="62" rx="12" fill="#ff5fa8"/><rect x="58" y="74" width="84" height="44" rx="10" fill="#ff9ccb"/><path d="M38 124q15 14 31 0t31 0t31 0t31 0" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M58 84q14 12 28 0t28 0t28 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><rect x="96" y="46" width="8" height="30" rx="3" fill="#fff"/><path class="flame" d="M100 20q13 15 0 27q-13-12 0-27z" fill="#ffd54f"/></svg>`,
+  balloon: `<svg viewBox="0 0 200 200"><g fill="none" stroke="#fff" stroke-width="2"><path d="M60 100q10 40 40 90M100 92q0 50 0 98M140 100q-10 40-40 90"/></g><ellipse cx="60" cy="72" rx="28" ry="34" fill="#ff5fa8"/><ellipse cx="100" cy="60" rx="30" ry="36" fill="#c77dff"/><ellipse cx="140" cy="72" rx="28" ry="34" fill="#ffd54f"/><ellipse cx="50" cy="60" rx="6" ry="10" fill="#fff" opacity=".5"/><ellipse cx="90" cy="46" rx="6" ry="10" fill="#fff" opacity=".5"/><ellipse cx="130" cy="60" rx="6" ry="10" fill="#fff" opacity=".5"/></svg>`,
+  flower: `<div class="big">🌸</div>`,
+  moon: `<svg viewBox="0 0 200 200"><path d="M130 30a70 70 0 1 0 40 110a56 56 0 1 1-40-110z" fill="#fff6c9"/><g fill="#fff"><circle class="tw" cx="40" cy="50" r="4"/><circle class="tw" cx="60" cy="150" r="3"/><circle class="tw" cx="165" cy="60" r="3.5"/><circle class="tw" cx="25" cy="110" r="3"/></g></svg>`,
+  heart: `<svg viewBox="0 0 200 200"><path d="M100 172C30 122 22 70 56 52c20-10 38 0 44 16 6-16 24-26 44-16 34 18 26 70-44 120z" fill="#ff2d87"/><path d="M62 66c-10 6-14 16-12 26" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".6"/></svg>`
+};
+
+const $ = s => document.querySelector(s);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const dpr = Math.min(window.devicePixelRatio || 1, 2);
+const bg = $('#bg'), fg = $('#fg'), b = bg.getContext('2d'), f = fg.getContext('2d');
+let W, H, mode = 'matrix', fs, cols, drops, running = false;
+const CH = ('HAPPYBIRTHDAY' + CONFIG.name).split('');
+
+function size() {
+  W = innerWidth * dpr; H = innerHeight * dpr;
+  bg.width = fg.width = W; bg.height = fg.height = H;
+  fs = 16 * dpr; cols = Math.floor(W / fs);
+  drops = Array.from({ length: cols }, () => -Math.random() * 40);
+  b.fillStyle = '#05000a'; b.fillRect(0, 0, W, H);
+}
+size(); addEventListener('resize', size);
+
+/* --- Matrix rain --- */
+function drawMatrix() {
+  b.fillStyle = 'rgba(5,0,10,.13)'; b.fillRect(0, 0, W, H);
+  b.font = fs + 'px monospace';
+  for (let i = 0; i < cols; i++) {
+    b.fillStyle = Math.random() < .04 ? '#fff' : '#ff3d9a';
+    b.fillText(CH[Math.random() * CH.length | 0], i * fs, drops[i] * fs);
+    if (drops[i] * fs > H && Math.random() > .975) drops[i] = 0;
+    drops[i]++;
+  }
+}
+
+/* --- Stars --- */
+const stars = Array.from({ length: 170 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 1.6 + .4, ph: Math.random() * 6, v: Math.random() * .00004 + .00001 }));
+function drawStars(t) {
+  b.fillStyle = 'rgba(5,0,10,.22)'; b.fillRect(0, 0, W, H);
+  for (const s of stars) {
+    s.y -= s.v; if (s.y < 0) s.y = 1;
+    b.globalAlpha = .3 + .7 * Math.pow(Math.sin(t / 700 + s.ph), 2);
+    b.fillStyle = '#ffd9ec';
+    b.beginPath(); b.arc(s.x * W, s.y * H, s.r * dpr, 0, 6.3); b.fill();
+  }
+  b.globalAlpha = 1;
+}
+
+/* --- Particle text --- */
+const P = []; let ps = 3;
+function setText(text) {
+  const o = document.createElement('canvas'); o.width = W; o.height = H;
+  const c = o.getContext('2d');
+  const sz = Math.min(H * .2, W / (text.length * .72));
+  c.font = `800 ${sz}px Cairo, Arial, sans-serif`;
+  c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#fff';
+  c.fillText(text, W / 2, H / 2);
+  const d = c.getImageData(0, 0, W, H).data, g = Math.max(4, Math.round(W / 170)), T = [];
+  ps = g * .78;
+  for (let y = 0; y < H; y += g) for (let x = 0; x < W; x += g) if (d[(y * W + x) * 4 + 3] > 128) T.push([x, y]);
+  T.sort(() => Math.random() - .5);
+  while (P.length < T.length) {
+    const h = Math.random();
+    P.push({ x: Math.random() * W, y: Math.random() * H, tx: 0, ty: 0, a: 0, on: false, c: `hsl(${320 + h * 30},100%,${60 + h * 22}%)` });
+  }
+  P.forEach((p, i) => {
+    if (i < T.length) { p.tx = T[i][0]; p.ty = T[i][1]; p.on = true; }
+    else { p.on = false; p.tx = Math.random() * W; p.ty = Math.random() * H; }
+  });
+}
+function scatter() { P.forEach(p => { p.on = false; p.tx = p.x + (Math.random() - .5) * W * .5; p.ty = -80 * dpr; }); }
+function drawParticles() {
+  f.clearRect(0, 0, W, H);
+  for (const p of P) {
+    p.x += (p.tx - p.x) * .085; p.y += (p.ty - p.y) * .085;
+    p.a += ((p.on ? 1 : 0) - p.a) * .08;
+    if (p.a < .03) continue;
+    f.globalAlpha = p.a; f.fillStyle = p.c;
+    f.fillRect(p.x, p.y, ps, ps);
+  }
+  f.globalAlpha = 1;
+}
+
+let last = 0;
+function loop(t) {
+  if (mode === 'matrix') { if (t - last > 55) { drawMatrix(); last = t; } }
+  else drawStars(t);
+  drawParticles();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+CONFIG.cards.forEach(c => {
+   const d = document.createElement('div');
+   d.className = 'card';
+
+   d.innerHTML = `
+      <div class="photo-placeholder">
+         <img src="${c.image}" alt="Birthday photo"
+            onerror="this.style.display='none'; this.parentElement.style.background='#ffe0ef';">
+      </div>
+   `;
+
+   stage.append(d);
+   c.el = d;
+});
+
+/* --- عرض كل صورة مع الرسالة الخاصة بها --- */
+async function showCard(c) {
+  msg.textContent = c.msg || "";
+  msg.classList.add('on');
+  c.el.classList.add('on');
+  await sleep(4300);
+  msg.classList.remove('on');
+  c.el.classList.replace('on', 'off');
+  await sleep(1100);
+}
+
+/* --- Heart of mini cards --- */
+function buildHeart() {
+  const h = $('#heart'), s = Math.min(innerWidth / 36, innerHeight / 52);
+  const cw = s * 3.2, ch = s * 4.2, icons = ['❤️'];
+  // درجات أحمر داكن للقلب الأخير
+  const grads = [['#650018', '#a00028'], ['#7a001f', '#b00035'], ['#4d0014', '#850020'], ['#720018', '#990026']];
+  let n = 0;
+  [[1, 34, 0], [.62, 20, 40], [.28, 8, 80]].forEach(([k, count, z]) => {
+    for (let i = 0; i < count; i++) {
+      const t = i / count * Math.PI * 2;
+      const x = 16 * Math.pow(Math.sin(t), 3) * k;
+      const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * k;
+      const m = document.createElement('div'); m.className = 'mini';
+      const g = grads[n % grads.length];
+      m.style.cssText = `width:${cw}px;height:${ch}px;left:${-cw / 2}px;top:${-ch / 2}px;font-size:${s * 1.8}px;background:linear-gradient(160deg,${g[0]},${g[1]});transition-delay:${n * 55}ms`;
+      m.style.setProperty('--t', `translate3d(${x * s}px,${y * s - 2.5 * s}px,${z}px) rotate(${Math.random() * 30 - 15}deg)`);
+      m.textContent = icons[n % icons.length];
+      h.append(m); n++;
+    }
+  });
+  requestAnimationFrame(() => requestAnimationFrame(() => h.querySelectorAll('.mini').forEach(m => m.classList.add('in'))));
+}
+function floatHearts() {
+  setInterval(() => {
+    const e = document.createElement('div'); e.className = 'fh'; e.textContent = ['💗', '💖', '🌸', '✨'][Math.random() * 4 | 0];
+    e.style.left = Math.random() * 100 + 'vw'; e.style.fontSize = 14 + Math.random() * 22 + 'px';
+    e.style.animationDuration = 5 + Math.random() * 5 + 's';
+    document.body.append(e); setTimeout(() => e.remove(), 10000);
+  }, 450);
+}
+
+/* --- Timeline --- */
+async function run() {
+  mode = 'matrix'; await sleep(2600);
+  for (const w of ['HAPPY', 'BIRTHDAY', 'TO', CONFIG.name]) {
+    setText(w); await sleep(w === CONFIG.name ? 3800 : 2700);
+  }
+  scatter(); await sleep(1100);
+  mode = 'stars'; await sleep(900);
+  for (const c of CONFIG.cards) await showCard(c);
+  buildHeart(); await sleep(3800);
+  $('#fen').textContent = CONFIG.finalEn; $('#far').textContent = CONFIG.finalAr;
+  $('#final').classList.add('on'); floatHearts();
+}
+$('#start').addEventListener('click', () => {
+  if (running) return; running = true;
+  $('#start').classList.add('hide'); run();
+});
+$('#again').addEventListener('click', () => location.reload());
+</script>
+</body>
+</html>
